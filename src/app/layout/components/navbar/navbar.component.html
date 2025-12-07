@@ -1,0 +1,20 @@
+<nav class="navbar" aria-label="Primary navigation">
+  <a class="brand" routerLink="/dashboard">LoyaltyCards</a>
+
+  <div class="links">
+    @if (!authStateService.isAuthenticated()) {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+    } @else {
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+
+      @if (authStateService.role()?.toLowerCase() === 'admin') {
+        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      }
+
+      <button type="button" (click)="logout()" [disabled]="logoutPending()">
+        {{ logoutPending() ? 'Logging out...' : 'Logout' }}
+      </button>
+    }
+  </div>
+</nav>

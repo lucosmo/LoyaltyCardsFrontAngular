@@ -1,0 +1,61 @@
+<section class="auth-card">
+  <h1>Register</h1>
+  <p>Create your account to start saving loyalty cards.</p>
+
+  @if (submitError()) {
+    <p class="error-banner" role="alert">{{ submitError() }}</p>
+  }
+
+  <form [formGroup]="registerForm" (ngSubmit)="submit()" novalidate>
+    <label for="user-name">Username</label>
+    <input id="user-name" type="text" formControlName="userName" autocomplete="username" />
+    @if (showError('userName')) {
+      <p class="field-error" role="alert">
+        @if (registerForm.controls.userName.hasError('required')) {
+          Username is required.
+        } @else if (registerForm.controls.userName.hasError('minlength')) {
+          Username must be at least 3 characters.
+        } @else if (registerForm.controls.userName.hasError('server')) {
+          {{ registerForm.controls.userName.getError('server') }}
+        }
+      </p>
+    }
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" />
+    @if (showError('email')) {
+      <p class="field-error" role="alert">
+        @if (registerForm.controls.email.hasError('required')) {
+          Email is required.
+        } @else if (registerForm.controls.email.hasError('email')) {
+          Enter a valid email.
+        } @else if (registerForm.controls.email.hasError('server')) {
+          {{ registerForm.controls.email.getError('server') }}
+        }
+      </p>
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+    @if (showError('password')) {
+      <p class="field-error" role="alert">
+        @if (registerForm.controls.password.hasError('required')) {
+          Password is required.
+        } @else if (registerForm.controls.password.hasError('minlength')) {
+          Password must be at least 8 characters.
+        } @else if (registerForm.controls.password.hasError('server')) {
+          {{ registerForm.controls.password.getError('server') }}
+        }
+      </p>
+    }
+
+    <button type="submit" [disabled]="submitPending()">
+      {{ submitPending() ? 'Creating account...' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="switch-link">
+    Already registered?
+    <a routerLink="/login">Login</a>
+  </p>
+</section>

@@ -1,0 +1,49 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #d8dee6;
+  background: #ffffff;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #12324a;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+a,
+button {
+  font: inherit;
+  color: #12324a;
+}
+
+a {
+  text-decoration: none;
+}
+
+.active {
+  text-decoration: underline;
+}
+
+button {
+  border: 1px solid #12324a;
+  border-radius: 0.5rem;
+  background: transparent;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}

@@ -1,0 +1,19 @@
+<section class="panel">
+  <h1>Dashboard</h1>
+  <p class="lede">Authentication is working. This protected page is the Stage 1 landing route.</p>
+
+  <dl class="details">
+    <div>
+      <dt>User ID</dt>
+      <dd>{{ authStateService.userId() ?? 'Not available' }}</dd>
+    </div>
+    <div>
+      <dt>Email</dt>
+      <dd>{{ authStateService.email() ?? 'Not available' }}</dd>
+    </div>
+    <div>
+      <dt>Role</dt>
+      <dd>{{ authStateService.role() ?? 'Not available' }}</dd>
+    </div>
+  </dl>
+</section>

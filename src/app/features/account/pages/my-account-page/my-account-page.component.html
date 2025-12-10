@@ -1,0 +1,34 @@
+<section class="panel" aria-labelledby="my-account-title">
+  <h1 id="my-account-title">My Account</h1>
+
+  @if (loading()) {
+    <p class="state">Loading your account details...</p>
+  } @else if (error()) {
+    <div class="state state-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (!account()) {
+    <div class="state state-empty">
+      <p>Your account details are not available yet.</p>
+      <p>Refresh the page or try again in a moment.</p>
+    </div>
+  } @else {
+    <p class="lede">Your account information is loaded from the authenticated backend endpoint.</p>
+
+    <dl class="details">
+      <div>
+        <dt>User ID</dt>
+        <dd>{{ account()!.id }}</dd>
+      </div>
+      <div>
+        <dt>Username</dt>
+        <dd>{{ account()!.userName }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ account()!.email }}</dd>
+      </div>
+    </dl>
+  }
+</section>

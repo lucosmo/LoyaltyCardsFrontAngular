@@ -32,6 +32,14 @@ export const routes: Routes = [
       )
   },
   {
+    path: 'my-account',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/account/pages/my-account-page/my-account-page.component').then(
+        (m) => m.MyAccountPageComponent
+      )
+  },
+  {
     path: 'forbidden',
     loadComponent: () =>
       import('./features/dashboard/pages/forbidden-page.component').then(

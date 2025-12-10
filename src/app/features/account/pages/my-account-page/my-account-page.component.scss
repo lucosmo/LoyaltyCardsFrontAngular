@@ -1,0 +1,58 @@
+.panel {
+  border: 1px solid #d8dee6;
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(18, 50, 74, 0.08);
+}
+
+.lede {
+  color: #486375;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.details div {
+  padding: 0.75rem 0;
+  border-top: 1px solid #edf2f7;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0.35rem 0 0;
+}
+
+.state {
+  margin-top: 1rem;
+  color: #27465a;
+}
+
+.state-empty {
+  color: #486375;
+}
+
+.state-error {
+  color: #a61b1b;
+}
+
+button {
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #17364d;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #204d6d;
+}

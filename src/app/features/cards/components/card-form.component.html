@@ -1,0 +1,56 @@
+<section class="card-editor">
+  <h1>{{ heading() }}</h1>
+  <p>{{ intro() }}</p>
+
+  @if (errorMessage()) {
+    <p class="error-banner" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <form [formGroup]="form()" (ngSubmit)="onSubmit()" novalidate>
+    <label for="card-name">Card name</label>
+    <input id="card-name" type="text" formControlName="name" />
+    @if (showError('name')) {
+      <p class="field-error" role="alert">
+        @if (control('name').hasError('required')) {
+          Card name is required.
+        } @else if (control('name').hasError('minlength')) {
+          Card name must be at least 2 characters.
+        } @else if (control('name').hasError('maxlength')) {
+          Card name must be 100 characters or fewer.
+        } @else if (control('name').hasError('server')) {
+          {{ control('name').getError('server') }}
+        }
+      </p>
+    }
+
+    <label for="card-image">Image URL</label>
+    <input id="card-image" type="url" formControlName="image" />
+    @if (showError('image')) {
+      <p class="field-error" role="alert">
+        @if (control('image').hasError('invalidUrl')) {
+          Enter a valid image URL.
+        } @else if (control('image').hasError('server')) {
+          {{ control('image').getError('server') }}
+        }
+      </p>
+    }
+
+    <label for="card-barcode">Barcode</label>
+    <input id="card-barcode" type="text" formControlName="barcode" />
+    @if (showError('barcode')) {
+      <p class="field-error" role="alert">
+        @if (control('barcode').hasError('required')) {
+          Barcode is required.
+        } @else if (control('barcode').hasError('server')) {
+          {{ control('barcode').getError('server') }}
+        }
+      </p>
+    }
+
+    <p class="hint">TODO: add barcode scanner integration when the camera flow is introduced.</p>
+
+    <button type="submit" [disabled]="pending()">
+      {{ pending() ? pendingLabel() : submitLabel() }}
+    </button>
+  </form>
+</section>

@@ -8,6 +8,7 @@
     } @else {
       <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       <a routerLink="/my-account" routerLinkActive="active">My Account</a>
+      <a routerLink="/my-cards" routerLinkActive="active">My Cards</a>
 
       @if (authStateService.role()?.toLowerCase() === 'admin') {
         <a routerLink="/admin" routerLinkActive="active">Admin</a>

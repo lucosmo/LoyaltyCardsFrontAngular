@@ -1,0 +1,25 @@
+@if (loading()) {
+  <section class="panel">
+    <h1>Edit Card</h1>
+    <p class="state">Loading card details...</p>
+  </section>
+} @else if (loadError()) {
+  <section class="panel">
+    <h1>Edit Card</h1>
+    <div class="state state-error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" (click)="retry()">Try again</button>
+    </div>
+  </section>
+} @else {
+  <app-card-form
+    [form]="cardForm"
+    [pending]="submitPending()"
+    [errorMessage]="submitError()"
+    heading="Edit Card"
+    intro="Update your saved loyalty card details."
+    submitLabel="Save changes"
+    pendingLabel="Saving changes..."
+    (submitForm)="submit()"
+  />
+}

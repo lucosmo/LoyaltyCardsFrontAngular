@@ -1,0 +1,10 @@
+<app-card-form
+  [form]="cardForm"
+  [pending]="submitPending()"
+  [errorMessage]="submitError()"
+  heading="Create Card"
+  intro="Add a loyalty card to your account."
+  submitLabel="Create card"
+  pendingLabel="Creating card..."
+  (submitForm)="submit()"
+/>

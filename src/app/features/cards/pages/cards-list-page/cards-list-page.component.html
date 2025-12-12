@@ -1,0 +1,52 @@
+<section class="panel" aria-labelledby="my-cards-title">
+  <div class="header">
+    <div>
+      <h1 id="my-cards-title">My Cards</h1>
+      <p class="lede">Manage the loyalty cards saved to your account.</p>
+    </div>
+
+    <a class="primary-link" routerLink="/my-cards/new">Create card</a>
+  </div>
+
+  @if (deleteError()) {
+    <p class="error-banner" role="alert">{{ deleteError() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="state">Loading your cards...</p>
+  } @else if (error()) {
+    <div class="state state-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (cards().length === 0) {
+    <div class="state state-empty">
+      <p>You do not have any saved cards yet.</p>
+      <a class="secondary-link" routerLink="/my-cards/new">Add your first card</a>
+    </div>
+  } @else {
+    <ul class="cards-list">
+      @for (card of cards(); track card.id) {
+        <li class="card-item">
+          <div class="card-copy">
+            <h2>{{ card.name }}</h2>
+            <p><strong>Barcode:</strong> {{ card.barcode }}</p>
+            <p><strong>Image URL:</strong> {{ card.image || 'Not provided' }}</p>
+            <p><strong>Added:</strong> {{ card.addedAt | date: 'medium' }}</p>
+          </div>
+
+          <div class="card-actions">
+            <a [routerLink]="['/my-cards', card.id, 'edit']">Edit</a>
+            <button
+              type="button"
+              (click)="deleteCard(card)"
+              [disabled]="deletePendingId() === card.id"
+            >
+              {{ deletePendingId() === card.id ? 'Deleting...' : 'Delete' }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,27 @@
+.panel {
+  border: 1px solid #d8dee6;
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(18, 50, 74, 0.08);
+}
+
+.state {
+  margin-top: 1rem;
+  color: #27465a;
+}
+
+.state-error {
+  color: #a61b1b;
+}
+
+button {
+  margin-top: 0.75rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: #12324a;
+  color: #ffffff;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}

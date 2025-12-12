@@ -40,6 +40,30 @@ export const routes: Routes = [
       )
   },
   {
+    path: 'my-cards',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/cards/pages/cards-list-page/cards-list-page.component').then(
+        (m) => m.CardsListPageComponent
+      )
+  },
+  {
+    path: 'my-cards/new',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/cards/pages/create-card-page/create-card-page.component').then(
+        (m) => m.CreateCardPageComponent
+      )
+  },
+  {
+    path: 'my-cards/:id/edit',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/cards/pages/edit-card-page/edit-card-page.component').then(
+        (m) => m.EditCardPageComponent
+      )
+  },
+  {
     path: 'forbidden',
     loadComponent: () =>
       import('./features/dashboard/pages/forbidden-page.component').then(

@@ -72,10 +72,23 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
+    pathMatch: 'full',
+    redirectTo: 'admin/users'
+  },
+  {
+    path: 'admin/users',
     canActivate: [authGuard, adminGuard],
     loadComponent: () =>
-      import('./features/dashboard/pages/admin-placeholder-page.component').then(
-        (m) => m.AdminPlaceholderPageComponent
+      import('./features/admin/pages/admin-users-list-page/admin-users-list-page.component').then(
+        (m) => m.AdminUsersListPageComponent
+      )
+  },
+  {
+    path: 'admin/users/new',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () =>
+      import('./features/admin/pages/admin-create-user-page/admin-create-user-page.component').then(
+        (m) => m.AdminCreateUserPageComponent
       )
   },
   {

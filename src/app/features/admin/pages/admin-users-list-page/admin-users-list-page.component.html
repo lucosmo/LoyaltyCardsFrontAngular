@@ -1,0 +1,40 @@
+<section class="panel" aria-labelledby="admin-users-title">
+  <div class="header">
+    <div>
+      <h1 id="admin-users-title">Users</h1>
+      <p class="lede">Manage application users from the admin area.</p>
+    </div>
+
+    <a class="primary-link" routerLink="/admin/users/new">Create user</a>
+  </div>
+
+  @if (loading()) {
+    <p class="state">Loading users...</p>
+  } @else if (error()) {
+    <div class="state state-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="state state-empty">
+      <p>No users were returned by the backend.</p>
+      <a class="secondary-link" routerLink="/admin/users/new">Create the first user</a>
+    </div>
+  } @else {
+    <div class="users-table" role="table" aria-label="Admin users list">
+      <div class="table-row table-head" role="row">
+        <span role="columnheader">ID</span>
+        <span role="columnheader">Username</span>
+        <span role="columnheader">Email</span>
+      </div>
+
+      @for (user of users(); track user.id) {
+        <div class="table-row" role="row">
+          <span role="cell">{{ user.id }}</span>
+          <span role="cell">{{ user.userName }}</span>
+          <span role="cell">{{ user.email }}</span>
+        </div>
+      }
+    </div>
+  }
+</section>

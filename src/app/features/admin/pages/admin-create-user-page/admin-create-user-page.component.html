@@ -1,0 +1,10 @@
+<app-admin-user-form
+  [form]="createUserForm"
+  [pending]="submitPending()"
+  [errorMessage]="submitError()"
+  heading="Create User"
+  intro="Create a new application user from the admin area."
+  submitLabel="Create user"
+  pendingLabel="Creating user..."
+  (submitForm)="submit()"
+/>

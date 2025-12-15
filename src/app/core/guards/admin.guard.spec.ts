@@ -42,4 +42,12 @@ describe('adminGuard', () => {
 
     expect(router.serializeUrl(result)).toBe('/forbidden');
   });
+
+  it('redirects unauthenticated users to login', () => {
+    const result = TestBed.runInInjectionContext(() =>
+      adminGuard({} as never, { url: '/admin/users' } as never)
+    ) as UrlTree;
+
+    expect(router.serializeUrl(result)).toBe('/login?returnUrl=%2Fadmin%2Fusers');
+  });
 });

@@ -11,7 +11,7 @@
       <a routerLink="/my-cards" routerLinkActive="active">My Cards</a>
 
       @if (authStateService.role()?.toLowerCase() === 'admin') {
-        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        <a routerLink="/admin/users" routerLinkActive="active">Admin</a>
       }
 
       <button type="button" (click)="logout()" [disabled]="logoutPending()">

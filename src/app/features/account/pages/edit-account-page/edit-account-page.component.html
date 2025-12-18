@@ -1,0 +1,7 @@
+<app-account-edit-form
+  [form]="editAccountForm"
+  [pending]="submitPending()"
+  [errorMessage]="submitError()"
+  [successMessage]="submitSuccess()"
+  (submitForm)="submit()"
+/>

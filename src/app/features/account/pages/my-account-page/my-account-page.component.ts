@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 
 import { UserDto } from '../../../../shared/models/user.dto';
 import { getProblemDetailsMessage } from '../../../../shared/utils/problem-details.util';
@@ -7,6 +8,7 @@ import { UserApiService } from '../../services/user-api.service';
 
 @Component({
   selector: 'app-my-account-page',
+  imports: [RouterLink],
   templateUrl: './my-account-page.component.html',
   styleUrl: './my-account-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -14,12 +16,18 @@ import { UserApiService } from '../../services/user-api.service';
 export class MyAccountPageComponent {
   private readonly userApiService = inject(UserApiService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
 
   protected readonly account = signal<UserDto | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
+  protected readonly successMessage = signal<string | null>(null);
 
   constructor() {
+    if (this.router.getCurrentNavigation()?.extras.state?.['accountUpdated']) {
+      this.successMessage.set('Your account details were updated successfully.');
+    }
+
     this.loadAccount();
   }
 

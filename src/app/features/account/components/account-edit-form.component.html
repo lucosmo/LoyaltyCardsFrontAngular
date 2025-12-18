@@ -1,0 +1,66 @@
+<section class="account-form">
+  <h1>Edit Account</h1>
+  <p>Update your email address and password.</p>
+
+  @if (successMessage()) {
+    <p class="success-banner" role="status">{{ successMessage() }}</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-banner" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <form [formGroup]="form()" (ngSubmit)="onSubmit()" novalidate>
+    <label for="account-email">Email</label>
+    <input id="account-email" type="email" formControlName="email" autocomplete="email" />
+    @if (showError('email')) {
+      <p class="field-error" role="alert">
+        @if (control('email').hasError('required')) {
+          Email is required.
+        } @else if (control('email').hasError('email')) {
+          Enter a valid email.
+        } @else if (control('email').hasError('server')) {
+          {{ control('email').getError('server') }}
+        }
+      </p>
+    }
+
+    <label for="current-password">Current password</label>
+    <input
+      id="current-password"
+      type="password"
+      formControlName="currentPassword"
+      autocomplete="current-password"
+    />
+    @if (showError('currentPassword')) {
+      <p class="field-error" role="alert">
+        @if (control('currentPassword').hasError('required')) {
+          Current password is required.
+        } @else if (control('currentPassword').hasError('server')) {
+          {{ control('currentPassword').getError('server') }}
+        }
+      </p>
+    }
+
+    <label for="new-password">New password</label>
+    <input
+      id="new-password"
+      type="password"
+      formControlName="newPassword"
+      autocomplete="new-password"
+    />
+    @if (showError('newPassword')) {
+      <p class="field-error" role="alert">
+        @if (control('newPassword').hasError('required')) {
+          New password is required.
+        } @else if (control('newPassword').hasError('server')) {
+          {{ control('newPassword').getError('server') }}
+        }
+      </p>
+    }
+
+    <button type="submit" [disabled]="pending()">
+      {{ pending() ? 'Saving changes...' : 'Save changes' }}
+    </button>
+  </form>
+</section>

@@ -6,6 +6,13 @@
   box-shadow: 0 12px 30px rgba(18, 50, 74, 0.08);
 }
 
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .lede {
   color: #486375;
 }
@@ -42,6 +49,17 @@ dd {
   color: #a61b1b;
 }
 
+.success-banner {
+  margin-top: 1rem;
+  color: #0d6b3b;
+}
+
+.edit-link {
+  color: #12324a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 button {
   margin-top: 0.75rem;
   border: 0;
@@ -55,4 +73,10 @@ button {
 
 button:hover {
   background: #204d6d;
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+  }
 }

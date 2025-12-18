@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -21,11 +22,27 @@ describe('MyAccountPageComponent', () => {
     };
   });
 
-  async function createComponent(): Promise<void> {
+  async function createComponent(accountUpdated = false): Promise<void> {
     await TestBed.configureTestingModule({
       imports: [MyAccountPageComponent],
-      providers: [{ provide: UserApiService, useValue: userApiService }]
+      providers: [
+        provideRouter([]),
+        { provide: UserApiService, useValue: userApiService }
+      ]
     }).compileComponents();
+
+    const router = TestBed.inject(Router);
+    vi.spyOn(router, 'getCurrentNavigation').mockReturnValue(
+      accountUpdated
+        ? ({
+            extras: {
+              state: {
+                accountUpdated: true
+              }
+            }
+          } as never)
+        : null
+    );
 
     fixture = TestBed.createComponent(MyAccountPageComponent);
     component = fixture.componentInstance;
@@ -75,5 +92,19 @@ describe('MyAccountPageComponent', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Temporary backend issue.');
     expect(component['error']()).toBe('Temporary backend issue.');
+  });
+
+  it('shows a success message after a completed account update redirect', async () => {
+    vi.mocked(getMyAccountSpy).mockReturnValue(
+      of({
+        id: 12,
+        userName: 'johnsmith',
+        email: 'user@example.com'
+      })
+    );
+
+    await createComponent(true);
+
+    expect(fixture.nativeElement.textContent).toContain('updated successfully');
   });
 });

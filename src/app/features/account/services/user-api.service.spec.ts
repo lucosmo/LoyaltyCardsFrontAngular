@@ -56,4 +56,29 @@ describe('UserApiService', () => {
 
     expect(response).toBeNull();
   });
+
+  it('updates the current authenticated user account', () => {
+    let response = false;
+
+    service
+      .updateMyAccount('7', {
+        email: 'updated@example.com',
+        currentPassword: 'OldPassword123!',
+        newPassword: 'NewPassword123!'
+      })
+      .subscribe((value) => {
+        response = value;
+      });
+
+    const request = httpTestingController.expectOne('http://localhost:5185/api/users/7');
+    expect(request.request.method).toBe('PATCH');
+    expect(request.request.body).toEqual({
+      email: 'updated@example.com',
+      currentPassword: 'OldPassword123!',
+      newPassword: 'NewPassword123!'
+    });
+    request.flush(true);
+
+    expect(response).toBe(true);
+  });
 });

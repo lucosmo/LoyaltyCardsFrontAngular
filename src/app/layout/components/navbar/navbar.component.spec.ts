@@ -51,6 +51,13 @@ describe('NavbarComponent', () => {
     const fixture = await createComponent(null, false);
 
     expect(fixture.nativeElement.textContent).not.toContain('Admin');
+    expect(fixture.nativeElement.textContent).not.toContain('My Account');
     expect(fixture.nativeElement.textContent).toContain('Login');
+  });
+
+  it('shows the my account link for authenticated users', async () => {
+    const fixture = await createComponent('User');
+
+    expect(fixture.nativeElement.textContent).toContain('My Account');
   });
 });

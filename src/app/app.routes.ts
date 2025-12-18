@@ -40,6 +40,14 @@ export const routes: Routes = [
       )
   },
   {
+    path: 'my-account/edit',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/account/pages/edit-account-page/edit-account-page.component').then(
+        (m) => m.EditAccountPageComponent
+      )
+  },
+  {
     path: 'my-cards',
     canActivate: [authGuard],
     loadComponent: () =>

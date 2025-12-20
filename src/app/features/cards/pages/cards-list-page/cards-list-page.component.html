@@ -28,10 +28,14 @@
     <ul class="cards-list">
       @for (card of cards(); track card.id) {
         <li class="card-item">
+          @if (card.image) {
+            <img class="card-image" [src]="card.image" [alt]="card.name + ' image'" />
+          }
+
           <div class="card-copy">
             <h2>{{ card.name }}</h2>
             <p><strong>Barcode:</strong> {{ card.barcode }}</p>
-            <p><strong>Image URL:</strong> {{ card.image || 'Not provided' }}</p>
+            <p class="value-wrap"><strong>Image URL:</strong> {{ card.image || 'Not provided' }}</p>
             <p><strong>Added:</strong> {{ card.addedAt | date: 'medium' }}</p>
           </div>
 

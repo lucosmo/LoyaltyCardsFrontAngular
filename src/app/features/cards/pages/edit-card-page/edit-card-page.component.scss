@@ -21,7 +21,19 @@ button {
   border-radius: 0.6rem;
   background: #12324a;
   color: #ffffff;
+  min-height: 2.75rem;
   padding: 0.8rem 1rem;
   font: inherit;
   cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .panel {
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+
+  button {
+    width: 100%;
+  }
 }

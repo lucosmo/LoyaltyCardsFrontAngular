@@ -1,12 +1,15 @@
 html {
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
+  line-height: 1.5;
   color: #12324a;
   background: #eef3f8;
+  overflow-x: hidden;
 }
 
 *,
@@ -18,4 +21,49 @@ body {
 button,
 input {
   font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  min-width: 0;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+.panel,
+.auth-card,
+.account-form,
+.card-editor,
+.admin-user-form {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 15px;
+  }
 }

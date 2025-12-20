@@ -32,3 +32,10 @@ dd {
 .error {
   color: #a61b1b;
 }
+
+@media (max-width: 767px) {
+  .panel {
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+}

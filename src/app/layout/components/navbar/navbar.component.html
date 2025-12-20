@@ -1,17 +1,33 @@
 <nav class="navbar" aria-label="Primary navigation">
   <a class="brand" routerLink="/dashboard">LoyaltyCards</a>
 
-  <div class="links">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-controls="primary-navigation-links"
+    [attr.aria-expanded]="mobileMenuOpen()"
+    [attr.aria-label]="mobileMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+    (click)="toggleMobileMenu()"
+  >
+    <span aria-hidden="true">{{ mobileMenuOpen() ? 'Close' : 'Menu' }}</span>
+  </button>
+
+  <div
+    id="primary-navigation-links"
+    class="links"
+    [class.links-open]="mobileMenuOpen()"
+    [class.links-closed]="!mobileMenuOpen()"
+  >
     @if (!authStateService.isAuthenticated()) {
-      <a routerLink="/login" routerLinkActive="active">Login</a>
-      <a routerLink="/register" routerLinkActive="active">Register</a>
+      <a routerLink="/login" routerLinkActive="active" (click)="closeMobileMenu()">Login</a>
+      <a routerLink="/register" routerLinkActive="active" (click)="closeMobileMenu()">Register</a>
     } @else {
-      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      <a routerLink="/my-account" routerLinkActive="active">My Account</a>
-      <a routerLink="/my-cards" routerLinkActive="active">My Cards</a>
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMobileMenu()">Dashboard</a>
+      <a routerLink="/my-account" routerLinkActive="active" (click)="closeMobileMenu()">My Account</a>
+      <a routerLink="/my-cards" routerLinkActive="active" (click)="closeMobileMenu()">My Cards</a>
 
       @if (authStateService.role()?.toLowerCase() === 'admin') {
-        <a routerLink="/admin/users" routerLinkActive="active">Admin</a>
+        <a routerLink="/admin/users" routerLinkActive="active" (click)="closeMobileMenu()">Admin</a>
       }
 
       <button type="button" (click)="logout()" [disabled]="logoutPending()">

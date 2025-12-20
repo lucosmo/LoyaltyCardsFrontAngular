@@ -19,6 +19,7 @@ label {
 }
 
 input {
+  width: 100%;
   border: 1px solid #b7c4d0;
   border-radius: 0.5rem;
   padding: 0.75rem;
@@ -31,6 +32,7 @@ button {
   border-radius: 0.6rem;
   background: #12324a;
   color: #ffffff;
+  min-height: 2.9rem;
   padding: 0.8rem 1rem;
   font: inherit;
   cursor: pointer;
@@ -49,4 +51,15 @@ button:disabled {
 .hint {
   margin: 0.25rem 0 0;
   color: #486375;
+}
+
+@media (max-width: 767px) {
+  .card-editor {
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+
+  button {
+    width: 100%;
+  }
 }

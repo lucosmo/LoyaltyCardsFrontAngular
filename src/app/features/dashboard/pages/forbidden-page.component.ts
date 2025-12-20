@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
     <section class="panel">
       <h1>Access denied</h1>
       <p>You are signed in, but you do not have permission to access that page.</p>
-      <a routerLink="/dashboard">Return to dashboard</a>
+      <a class="return-link" routerLink="/dashboard">Return to dashboard</a>
     </section>
   `,
   styles: [
@@ -21,9 +21,21 @@ import { RouterLink } from '@angular/router';
         box-shadow: 0 12px 30px rgba(18, 50, 74, 0.08);
       }
 
-      a {
+      .return-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
         color: #12324a;
         font-weight: 600;
+        text-decoration: none;
+      }
+
+      @media (max-width: 767px) {
+        .panel {
+          padding: 1rem;
+          border-radius: 0.875rem;
+        }
       }
     `
   ],

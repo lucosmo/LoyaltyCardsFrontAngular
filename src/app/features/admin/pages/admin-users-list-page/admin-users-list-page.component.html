@@ -30,9 +30,9 @@
 
       @for (user of users(); track user.id) {
         <div class="table-row" role="row">
-          <span role="cell">{{ user.id }}</span>
-          <span role="cell">{{ user.userName }}</span>
-          <span role="cell">{{ user.email }}</span>
+          <span role="cell" data-label="ID">{{ user.id }}</span>
+          <span role="cell" data-label="Username">{{ user.userName }}</span>
+          <span role="cell" data-label="Email">{{ user.email }}</span>
         </div>
       }
     </div>

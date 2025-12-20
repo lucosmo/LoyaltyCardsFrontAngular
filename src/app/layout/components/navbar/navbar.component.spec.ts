@@ -60,4 +60,34 @@ describe('NavbarComponent', () => {
 
     expect(fixture.nativeElement.textContent).toContain('My Account');
   });
+
+  it('toggles the mobile menu open and closed', async () => {
+    const fixture = await createComponent('User');
+    const component = fixture.componentInstance;
+
+    component.toggleMobileMenu();
+    fixture.detectChanges();
+
+    expect(component['mobileMenuOpen']()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.links-open')).not.toBeNull();
+
+    component.toggleMobileMenu();
+    fixture.detectChanges();
+
+    expect(component['mobileMenuOpen']()).toBe(false);
+    expect(fixture.nativeElement.querySelector('.links-closed')).not.toBeNull();
+  });
+
+  it('closes the mobile menu after a link action', async () => {
+    const fixture = await createComponent('Admin');
+    const component = fixture.componentInstance;
+
+    component.toggleMobileMenu();
+    fixture.detectChanges();
+
+    component.closeMobileMenu();
+    fixture.detectChanges();
+
+    expect(component['mobileMenuOpen']()).toBe(false);
+  });
 });

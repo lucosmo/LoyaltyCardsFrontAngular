@@ -76,6 +76,11 @@ button:hover {
 }
 
 @media (max-width: 640px) {
+  .panel {
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+
   .header {
     flex-direction: column;
   }

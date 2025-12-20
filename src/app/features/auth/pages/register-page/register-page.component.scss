@@ -19,6 +19,7 @@ label {
 }
 
 input {
+  width: 100%;
   border: 1px solid #b7c4d0;
   border-radius: 0.5rem;
   padding: 0.75rem;
@@ -31,6 +32,7 @@ button {
   border-radius: 0.6rem;
   background: #0f6a5e;
   color: #ffffff;
+  min-height: 2.9rem;
   padding: 0.8rem 1rem;
   font: inherit;
   cursor: pointer;
@@ -48,4 +50,15 @@ button:disabled {
 
 .switch-link {
   margin-top: 1rem;
+}
+
+@media (max-width: 767px) {
+  .auth-card {
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+
+  button {
+    width: 100%;
+  }
 }
